@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Aescorp</title>
+    <meta name="description" content="Chat BrüxKov." />
+    <link rel="icon" type="image/svg+xml" href="./assets/whatsapp-black.svg" />
+
+    <link rel="stylesheet" href="./styles.css" />
+
+    <script defer src="https://www.gstatic.com/firebasejs/10.13.1/firebase-app-compat.js"></script>
+    <script defer src="https://www.gstatic.com/firebasejs/10.13.1/firebase-firestore-compat.js"></script>
+
+    <script defer src="./firebase-config.js"></script>
+
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <noscript>Ative o JS para usar o chat.</noscript>
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <strong>BrüxKov</strong> Chat
+      </div>
+      <div class="actions">
+        <button id="profileToggleBtn" class="ghostBtn leftOnly" aria-controls="profilePanel" aria-expanded="false">Perfil</button>
+        <button id="loginBtn" class="primaryBtn">Entrar</button>
+        <div id="userBadge" class="userBadge" hidden>
+          <img id="userBadgeAvatar" src="./assets/default-avatar.svg" alt="Avatar" />
+          <span id="userBadgeName">—</span>
+          <button id="logoutBtn" class="ghostBtn">Sair</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside id="profilePanel" class="profilePanel" aria-label="Painel de perfil">
+        <h2>Seu perfil</h2>
+        <div class="profileCard">
+          <div class="avatarRow">
+            <div class="avatarPicker">
+              <img id="profileAvatarPreview" src="./assets/default-avatar.svg" alt="Sua foto" />
+              <label for="profileAvatarInput" class="smallBtn">Trocar foto</label>
+              <input id="profileAvatarInput" type="file" accept="image/*" aria-label="Selecione uma foto" />
+            </div>
+            <div class="nickCol">
+              <label for="displayNameInput">Apelido</label>
+              <input id="displayNameInput" type="text" placeholder="Seu nick" maxlength="32" />
+            </div>
+          </div>
+          <button id="saveProfileBtn" class="secondaryBtn block">Salvar perfil</button>
+        </div>
+      </aside>
+
+      <section class="phoneStage" aria-label="Telefone com chat">
+        <div class="iphone">
+          <div class="notch">
+            <span class="cam"></span><span class="speaker"></span>
+          </div>
+          <div class="screen">
+            <header class="chatHeader">
+              <div class="groupBox">
+                <div class="groupMeta">
+                  <h3 class="groupTitle">BrüxKov</h3>
+                  <div class="groupSubtitle">Grupo • online</div>
+                </div>
+              </div>
+            </header>
+
+            <ul id="messages" class="messages" aria-live="polite" aria-label="Mensagens"></ul>
+
+            <form id="messageForm" class="composer" autocomplete="off">
+              <input id="messageInput" type="text" inputmode="text" placeholder="Mensagem" maxlength="500" aria-label="Digite sua mensagem" />
+              <button class="sendBtn" type="submit" aria-label="Enviar">Enviar</button>
+            </form>
+          </div>
+          <div class="homeBtn" aria-hidden="true"></div>
+        </div>
+      </section>
+    </main>
+
+    <div id="authModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+      <div class="modalContent">
+        <button id="modalClose" class="closeBtn" aria-label="Fechar">×</button>
+
+        <div id="loginView" class="authView">
+          <h2 id="authTitle">Entrar</h2>
+          <form id="loginForm">
+            <label for="loginUsername">Nome de usuário</label>
+            <input id="loginUsername" name="username" placeholder="ex: brüxkov" required pattern="[a-zA-Z0-9._-]{3,}" />
+
+            <label for="loginPassword">Senha</label>
+            <input id="loginPassword" name="password" type="password" placeholder="••••••" required minlength="6" />
+
+            <button type="submit" class="primaryBtn block">Entrar</button>
+          </form>
+          <p class="switch">Não tem conta? <button id="gotoSignup" class="link">Criar conta</button></p>
+        </div>
+
+        <div id="signupView" class="authView hidden">
+          <h2>Criar conta</h2>
+          <form id="signupForm">
+            <label for="signupUsername">Nome de usuário</label>
+            <input id="signupUsername" name="username" placeholder="ex: BrüxKov" required pattern="[a-zA-Z0-9._-]{3,}" />
+
+            <label for="signupPassword">Senha</label>
+            <input id="signupPassword" name="password" type="password" placeholder="mínimo 6 caracteres" required minlength="6" />
+
+            <button type="submit" class="primaryBtn block">Criar conta</button>
+          </form>
+          <p class="switch">Já tem? <button id="gotoLogin" class="link">Entrar</button></p>
+        </div>
+      </div>
+    </div>
+
+    <div id="setupBanner" class="setupBanner hidden">
+    </div>
+
+  </body>
+</html>
